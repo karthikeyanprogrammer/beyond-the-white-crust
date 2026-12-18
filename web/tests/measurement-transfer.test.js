@@ -16,3 +16,27 @@ test('invalid versions and out-of-bounds samples are rejected before merge',()=>
   assert.throws(()=>mergeMeasurements({...pack,fields:[{...field,points:[{...field.points[0],x:11}]}]},db))
   assert.deepEqual(db,{samples:[sample],fields:[]})
 })
+
+import { openRawSensor } from '../src/lab/live-tds.js'
+
+test('portal serial path requests a port and reads the raw Arduino protocol at 9600 baud', async t=>{
+  const readings=[]
+  let baud, closed=0, requested=0
+  const readable=new ReadableStream({start(controller){
+    for(const chunk of ['24','0\r\n1024\n','12,0.05\n'])controller.enqueue(new TextEncoder().encode(chunk))
+    controller.close()
+  }})
+  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'navigator')
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{serial:{
+    async requestPort(){requested++;return {readable,async open(options){baud=options.baudRate},async close(){closed++}}}
+  }}})
+  t.after(()=>{if(descriptor)Object.defineProperty(globalThis,'navigator',descriptor);else delete globalThis.navigator})
+  let finish
+  const ended=new Promise(resolve=>{finish=resolve})
+  await openRawSensor(9600, value=>readings.push(value), finish)
+  assert.equal(await ended,undefined)
+  assert.deepEqual(readings,[240,12])
+  assert.equal(baud,9600)
+  assert.equal(requested,1)
+  assert.equal(closed,1)
+})
