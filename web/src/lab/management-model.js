@@ -33,7 +33,7 @@ export function surveyCandidates(grid,model,strategy){
 
 
 export const conditionFields = [
-  ['salinity','Excess soluble salts confirmed'], ['water','Suitable leaching water confirmed'],
+  ['salinity','Excess soluble salts confirmed'], ['cropRange','Within crop range (confirmed by a compatible test)'], ['water','Suitable leaching water confirmed'],
   ['drainage','Drainage assessed'], ['source','Irrigation source confirmed as a significant salt input'],
   ['evaporation','Surface evaporation contributes to accumulation'], ['crops','Crop selection is being evaluated']
 ]
@@ -47,10 +47,11 @@ export function managementActions(findings = {}, band = 'whole') {
   if(findings.evaporation==='yes')add('Consider mulching','Cover exposed soil to reduce evaporation.','Surface evaporation was identified as a contributor.','Choose suitable cover for the site. Cover does not remove existing salts.',2,'#9b6036')
   if(findings.salinity==='yes'&&findings.crops==='yes')add('Consider salt-tolerant crops','Compare crop tolerance for confirmed saline conditions.','Salinity was confirmed and crop choice is being evaluated.','Use crop-specific guidance and standard soil salinity measurements.',null,'#356a4d')
   if(actions.length)return actions
-  if(findings.salinity==='yes')add('Check leaching prerequisites','Verify suitable water and effective drainage before choosing leaching.','Excess salts were confirmed; suitability for leaching remains unverified.','Confirm both water quality and adequate drainage.',null,'#a06522')
-  else if(band==='higher'&&findings.salinity!=='no')add('Confirm salinity through testing','Retest the higher estimates and obtain a standard soil salinity assessment.','This region ranks higher on the reconstructed extract-TDS map.','Confirm excessive salinity before treating.',null,'#a06522')
-  else if(band==='whole')add('Retest representative locations','Repeat comparable samples before assigning different treatments.','The current map has little variation or unresolved bands.','Use the same extract procedure and document field conditions.',null,'#a06522')
-  else add('Maintain and monitor','Continue monitoring without unnecessary salt amendments.','The current evidence does not establish a management issue in this band.','Repeat comparable measurements over time.',null,'#356a4d')
+  if(findings.salinity==='yes')add('Reduce salinity','Check irrigation water quality and drainage before choosing a treatment.','Excess soluble salts were confirmed.','Consider leaching only with suitable water and adequate drainage.',null,'#a06522')
+  else if(findings.cropRange==='yes')add('Maintain healthy salinity','Keep current practices and monitor the same locations.','A compatible test confirmed salinity within the crop range.','Use the same test method when comparing future readings.',null,'#356a4d')
+  else if(band==='higher'&&findings.salinity!=='no')add('Reduce salinity if excess is confirmed','Check the irrigation water and look for poor drainage in this zone.','This zone has higher estimated extract TDS relative to the surveyed field.','Confirm excess with a crop-appropriate soil salinity test before treating.',null,'#a06522')
+  else if(band==='lower')add('Maintain and monitor','Keep salinity low and check nutrients separately if crops show poor growth.','This zone has lower estimated extract TDS relative to the surveyed field.','Use a soil nutrient test before deciding whether to fertilize.',null,'#177581')
+  else add('Maintain and monitor','Continue current practices and sample the same locations to track changes.',band==='whole'?'The field map shows little relative variation.':'This zone is in the middle of the surveyed field’s extract TDS range.','Use a compatible soil salinity test to verify the crop’s range.',null,'#356a4d')
   return actions
 }
 

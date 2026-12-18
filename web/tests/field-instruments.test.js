@@ -99,8 +99,11 @@ test('follow-up ranking only uses supported cells and separates candidates',()=>
 })
 import { managementActions, matchedSurveyChanges } from '../src/lab/management-model.js'
 test('management actions require independently recorded prerequisites',()=>{
-  assert.equal(managementActions({},'higher')[0].title,'Confirm salinity through testing')
+  assert.equal(managementActions({},'higher')[0].title,'Reduce salinity if excess is confirmed')
   assert.equal(managementActions({},'lower')[0].title,'Maintain and monitor')
+  assert.equal(managementActions({},'whole')[0].title,'Maintain and monitor')
+  assert.equal(managementActions({cropRange:'yes'},'higher')[0].title,'Maintain healthy salinity')
+  assert.equal(managementActions({cropRange:'yes',salinity:'yes'},'higher')[0].title,'Reduce salinity')
   assert.equal(managementActions({salinity:'yes',water:'yes'},'higher')[0].effect,null)
   assert.equal(managementActions({salinity:'yes',water:'yes',drainage:'adequate'},'higher')[0].effect,0)
   assert.deepEqual(managementActions({salinity:'yes',water:'yes',drainage:'restricted'},'higher').map(a=>a.effect),[1])

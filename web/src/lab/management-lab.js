@@ -128,7 +128,7 @@ export function mountManagement(root,demo){
       <div class="sp-controls fa-controls">${button('flat','2D')}${button('orbit','3D')}${button('reset','Reset view')}${button('why','Why?')}</div>
       <div class="fm-map"></div><svg class="fm-leaders" aria-hidden="true"></svg><div class="fm-callouts"></div><div class="fm-info"></div><div class="fm-detail" hidden></div><div class="fa-pop fm-pop" hidden></div>
       <nav class="fa-island fm-island" aria-label="Management instruments">${modes.map(([i,name,d])=>modeButton('mode-'+i,`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${name}</span>`,i===0)).join('')}</nav>
-      `:`<div class="fa-empty"><h2>Start with a field survey</h2><p>Record measurements to explore zones and plan follow-up locations.</p><a href="#measurement">Open Measurement Laboratory</a></div>`}</section>`
+      `:`<div class="fa-empty"><h2>Start with a field survey</h2><p>Maintain current practices and check for pooling or uneven irrigation. A field survey can show where to investigate first.</p><a href="#measurement">Open Measurement Laboratory</a></div>`}</section>`
     if(!grid?.supported.length)return
     estimate=fieldEstimator(field,grid)
     const tiles=integrationTiles(field,grid,estimate)
@@ -215,7 +215,7 @@ export function mountManagement(root,demo){
       el.innerHTML=`<header><strong>Comparable measurements?</strong>${button('close','Close')}</header><p>Confirm that sampling and extract preparation were comparable between these surveys.</p>${button('confirm-history','Confirm and compare')}`
       return
     }
-    const math=mode===3?'Coverage is the distance to the nearest existing sample.':'Management actions use the observations you entered. Relative extract TDS alone cannot establish a treatment requirement.'
+    const math=mode===3?'Coverage is the distance to the nearest existing sample.':'Guidance uses relative extract TDS and any observations you enter. A compatible test and a crop-specific range are needed to classify salinity as healthy.'
     el.innerHTML=`<header><strong>${name==='sources'?'Scientific references':name==='plan'?'Follow-up survey saved':'Evidence and interpretation'}</strong>${button('close','Close')}</header>${name==='sources'?sources.map(([title,url])=>`<a href="${url}" target="_blank" rel="noopener">${title} ↗</a>`).join(''):
       name==='plan'?'<p>The proposed locations and field geometry were saved as a separate plan.</p><button type="button" data-fm="start-plan">Open in Measurement Laboratory</button>':
       `<p>${math}</p><p>Repeat the same extract protocol before interpreting changes. Extract TDS is distinct from standard soil salinity. It cannot diagnose drainage, nutrient requirements or a treatment dose.</p>`}`
