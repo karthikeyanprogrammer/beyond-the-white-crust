@@ -1,0 +1,81 @@
+.fs-steps {display:flex;gap:9px 22px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:.75rem}
+.fs-steps span[aria-current] {color:var(--forest);font-weight:700;border-bottom:2px solid #538271}
+.fs-stage {display:grid;justify-items:center;gap:16px;padding:20px 18px;border-radius:26px;background:#e7efe4;border:1px solid #c6d8c9}
+.fs-stage header {text-align:center}
+.fs-stage header h2 {font:400 clamp(1.45rem,2.8vw,2.25rem)/1.1 var(--font-display);color:var(--forest)}
+.fs-stage header p {font-size:.8rem;color:var(--muted);margin-top:4px}
+.fs-grid-stack {width:min(90%,600px,calc(73vh * 12 / 7));aspect-ratio:12/7;position:relative}
+.fs-tiles {display:grid;grid-template-columns:repeat(12,1fr);height:100%;background:#f5f6ed;border:1px solid #a8bfac}
+.measurement-workspace .fs-tiles button {padding:0;min-height:0;border:1px solid #d7e1d3;border-radius:0}
+.measurement-workspace .fs-tiles button[aria-pressed=true] {background:#5d9177;border-color:#78a78c}
+.measurement-workspace .fs-tiles button:disabled {opacity:1}
+.fs-sides {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fs-sides g {cursor:pointer;outline:none}
+.fs-sides line {stroke:#174435;stroke-width:3}
+.fs-sides .fs-edge-hit {stroke:transparent;stroke-width:17;pointer-events:stroke}
+.fs-sides g:is(.chosen,:focus-visible) line:first-child {stroke:#a86e26;stroke-width:5}
+.fs-sides text {paint-order:stroke;stroke:#fff7dd;stroke-width:3;fill:#173e30;font:700 14px var(--font-ui);pointer-events:none}
+.fs-controls,.fs-controls form,.fs-session {display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap;font-size:.8rem}
+.fs-controls input[type=number] {width:100px}
+.fs-plan {display:block;width:min(100%,840px);max-height:53vh;cursor:crosshair}
+.fs-plan g {cursor:pointer}
+.fs-plan g circle,.fs-cursor {fill:#194e38;stroke:#fff5d3;stroke-width:2}
+.fs-plan g:focus-visible circle,.fs-plan g:hover circle {fill:#a36d32}
+.fs-plan text {fill:white;font:700 12px var(--font-ui);pointer-events:none}
+.fs-session {justify-content:flex-start;margin-bottom:12px;color:#254b38}
+.fs-session .fs-steps {flex-basis:100%;margin:0}
+.fs-session strong {font:600 1.15rem var(--font-display)}
+@media(max-width:600px){.fs-stage{padding-inline:8px}.fs-grid-stack{width:94%}}
+
+.fs-session-map {width:162px;height:68px;flex:none;}
+.fs-session-map text {font:650 9px var(--font-ui);fill:#1c4333;paint-order:stroke;stroke:#fff9e6;stroke-width:2px;}
+
+.measurement-workspace {height:100svh;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;padding-bottom:72px;position:relative}
+.measurement-workspace .lab-header {margin-bottom:10px;flex:none}
+.fs-content {flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
+.fs-steps {margin:0;justify-content:center;gap:0}
+.fs-steps span {display:flex;align-items:center;gap:7px;padding:4px 10px}
+.fs-steps span::before {content:'';width:8px;height:8px;border:1px solid #5e8a74;border-radius:50%}
+.fs-steps span:not(:last-child)::after {content:'';width:clamp(13px,4vw,53px);height:1px;background:#97b39f;margin-left:5px}
+.fs-steps span[aria-current] {border:0;color:#164e36}
+.fs-steps span[aria-current]::before {background:#17815c;box-shadow:0 0 0 4px #b5dac7}
+.fs-stage {position:relative;display:grid;grid-template-rows:minmax(0,1fr);padding:0;min-height:0;overflow:hidden;animation:fs-enter .25s ease-out both;background:radial-gradient(at 40% 45%,#f0f4e8,#dce9d9)}
+@keyframes fs-enter {from{opacity:.45;transform:scale(.994)}}
+.fs-art {position:absolute;inset:40px 15px 49px;display:grid;place-items:center;min-height:0}
+.fs-caption,.fs-controls {position:absolute;z-index:1;left:50%;transform:translateX(-50%);width:max-content;max-width:96%}
+.fs-caption {top:9px;display:flex;align-items:center;gap:10px;color:#174a35;font-size:.82rem}
+.fs-controls {bottom:8px;padding:3px 8px;border-radius:18px;background:#fbfaef;border:1px solid #c4d4c5}
+.fs-grid-stack {width:min(95%,850px,calc((100svh - 250px)*12/7));max-height:100%;touch-action:none}
+.measurement-workspace .fs-tiles button[aria-pressed=true]{background:repeating-linear-gradient(0deg,#197c53 0 7px,#227454 7px 9px);border-color:#378c67}
+.measurement-workspace .fs-tiles button.fs-preview {background:#65b293;border-color:#287a59}
+.fs-dimension,.fs-plan {width:min(100%,1050px);height:100%;max-height:100%;overflow:visible}
+.fs-lengths .fs-art {grid-template:minmax(0,1fr) / minmax(0,1fr)}
+.fs-lengths .fs-dimension {display:block;min-width:0;min-height:0}
+.fs-dimension g[data-edge] {cursor:pointer;outline:none}
+.fs-dimension line {stroke:#2b6b50;stroke-width:2.5}
+.fs-dimension .fs-edge-hit {stroke:transparent;stroke-width:23;pointer-events:stroke}
+.fs-dimension g:is(.chosen,:focus-visible,:hover) line:first-child {stroke:#a76321;stroke-width:5}
+.fs-dimension text {font:650 12px var(--font-ui);fill:#253d30;paint-order:stroke;stroke:#f8f5de;stroke-width:3;pointer-events:none}
+.fs-edge-pop {display:flex;align-items:center;gap:4px;background:#fffcf0;border:1px solid #a3b5a2;border-radius:10px;padding:4px;font:12px var(--font-ui)}
+.measurement-workspace .fs-edge-pop input {min-width:0;width:62px}
+.fs-plan {touch-action:none}
+.fs-cursor {pointer-events:none}
+.fs-marker {animation:fs-enter .24s both}
+.fs-marker circle {fill:#677d6b}
+.fs-marker.done circle {fill:#0c6c42}
+.fs-marker.current circle {fill:#c47722;animation:fs-point 1.8s ease-in-out infinite}
+@keyframes fs-point {50%{stroke:#ffe5a2;stroke-width:5}}
+.fs-capture {grid-template-columns:minmax(180px,1fr) minmax(0,2.6fr);grid-template-rows:auto minmax(0,1fr)}
+.fs-capture .fs-steps {grid-column:1/-1}
+.fs-capture .measurement-stage {min-height:0;position:relative}
+.fs-capture .instrument-scene {min-height:0;height:100%;padding:8px;gap:9px;grid-template-columns:minmax(150px,.85fr) minmax(0,1.7fr)}
+.fs-capture .sample-scene {padding:5px;gap:4px}
+.fs-capture .sample-scene .apparatus {max-height:19vh}
+.fs-capture .sample-scene .run-status {padding:7px}
+.fs-capture .signal-scene {padding-top:7px}
+.fs-capture .signal-frame .lab-chart {max-height:40vh}
+.fs-capture :is(.graph-disclosure,.context-tray) {position:absolute;z-index:3;bottom:0;left:0;right:0;max-height:45%;overflow:auto;background:#f8f7ea}
+.fs-capture .graph-disclosure:empty {display:none}
+.measurement-workspace .lab-notice:not(:empty){position:absolute;bottom:62px;left:10px;max-width:50%;padding:4px 9px;border-radius:8px;background:#fcf5da;z-index:4}
+@media(max-width:760px){.fs-capture{grid-template-columns:1fr;grid-template-rows:auto minmax(100px,1fr) minmax(0,2fr)}.fs-capture .sample-scene .apparatus{max-height:11vh}.fs-capture .signal-frame .lab-chart{max-height:24vh}}
+@media(prefers-reduced-motion:reduce){.fs-stage,.fs-marker,.fs-marker.current circle{animation:none}}

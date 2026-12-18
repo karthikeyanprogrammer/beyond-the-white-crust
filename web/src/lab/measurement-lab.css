@@ -1,0 +1,90 @@
+.measurement-workspace {
+  padding: 32px 0 85px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.lab-header { display:flex; align-items:end; flex-wrap:wrap; gap:12px 28px; margin-bottom:16px; padding-right:270px; }
+.lab-header h1 { font:400 clamp(2rem,3.5vw,4.4rem)/1.02 var(--font-display); letter-spacing:-.045em; color:var(--deep); margin:4px 0 0; }
+.lab-tabs,.lab-actions,.lab-equations,.fit-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.measurement-workspace button,.measurement-workspace input,.measurement-workspace select {
+  border:1px solid #bdcbb9; border-radius:7px; background:transparent; padding:4px 8px; min-height:29px;
+}
+.measurement-workspace button:hover:not(:disabled),.measurement-workspace button[aria-pressed=true] { background:#e1ebdd; }
+.measurement-workspace button.lab-primary { background:var(--forest); color:white; border-color:var(--forest); }
+.measurement-workspace button.lab-primary:hover:not(:disabled) { background:#234d37; }
+.measurement-workspace label { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:.76rem; }
+.measurement-workspace label input,.measurement-workspace label select { width: min(61%, 220px); min-width:0; }
+.measurement-workspace input[type=range] { accent-color:var(--forest); }
+.measurement-workspace h2 { margin:0; color:var(--forest); font-size:.98rem; }
+.measurement-workspace small { color:var(--muted); font-size:.71rem; }
+.measurement-layout,.calibration-layout { display:grid; gap:clamp(14px,3vw,45px); align-items:start; }
+.measurement-layout { grid-template-columns:minmax(208px, .85fr) minmax(0, 3fr); }
+.calibration-layout { grid-template-columns:minmax(0, 2.6fr) minmax(220px, 1fr); }
+.lab-instrument,.cal-controls { display:grid; gap:8px; padding-right:14px; border-right:1px solid var(--line); font-size:.78rem; }
+.cal-controls { border-right:0; border-left:1px solid var(--line); padding:0 0 0 15px; }
+.lab-instrument figure { text-align:center; }
+.lab-instrument figcaption { font-size:.72rem; color:var(--muted); }
+.apparatus { display:block; margin:auto; width:min(100%,218px); max-height:25vh; }
+.probe { transition:transform .45s ease; }
+.apparatus:is(.preparing,.measuring,.stabilising,.paused,.completed) .probe { transform:translateY(35px); }
+.cable { fill:none; stroke:#77917b; stroke-width:2; }
+.probe-field { opacity:0; }
+.apparatus:is(.measuring,.stabilising) .probe-field { opacity:.8; animation:signal-pulse 1.3s alternate infinite; }
+.apparatus:is(.preparing,.measuring,.stabilising) .signal-led { animation:signal-pulse .8s alternate infinite; }
+.ion { animation:ion-drift 3s var(--delay) alternate infinite; }
+@keyframes signal-pulse { to {opacity:.35;stroke-dashoffset:-7px} }
+@keyframes ion-drift { to {transform:translate(2px,-2px)} }
+.run-status { min-height:58px; display:grid; align-content:center; }
+.run-status strong { font:400 1.35rem var(--font-display); color:var(--forest); }
+.run-status span,.run-status time { font-size:.71rem; color:var(--muted); }
+.lab-section-title { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+.lab-chart { display:block; width:100%; max-height:40vh; margin:4px 0; overflow:visible; }
+.lab-chart text { font:12px var(--font-ui); fill:var(--muted); }
+.lab-chart .point-readout { fill:var(--deep); paint-order:stroke; stroke:var(--paper); stroke-width:4px; }
+.graph-grid { fill:none; stroke:var(--line); }
+.graph-axis { stroke:#819486; fill:none; }
+.graph-point { fill:#557f91; stroke:var(--paper); stroke-width:1.4; cursor:pointer; }
+.graph-point:is(:hover,:focus,.selected) { fill:#183b2b; stroke:#daac68; stroke-width:2.7; outline:none; }
+.graph-point.dimmed { opacity:.46; }
+.graph-point.average-point { fill:#ac7c33; }
+.signal-line,.moving-line,.mean-line,.fit-line,.residual,.projection { fill:none; vector-effect:non-scaling-stroke; }
+.signal-line { stroke:#668a95; stroke-width:1.1; }
+.moving-line,.projection { stroke:#986b2f; stroke-width:1.6; }
+.projection { stroke-dasharray:5 4; }
+.inverse { animation:project-in 550ms ease-out; }
+@keyframes project-in { from { opacity:0; stroke-dashoffset:25px } }
+.mean-line,.fit-line { stroke:var(--forest); stroke-width:2; }
+.mean-line { stroke-dasharray:6 4; }
+.mean-line.emphasis { stroke-width:2.5; }
+.window-shade { fill:#dae5d2; opacity:.45; }
+.sd-band { fill:#83a184; opacity:.42; }
+.residual { stroke:#a15f53; }
+.residual.negative { stroke:#63869a; }
+.residual-square { fill:#a15f5334; stroke:#a15f5377; animation:square-in 240ms both; }
+.residual-square.negative { fill:#63869a34; stroke:#63869a77; }
+@keyframes square-in { from {opacity:0} }
+.cal-marker { fill:#f2d799; stroke:#986b2f; }
+.criteria-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; margin-bottom:8px; }
+.criterion { display:grid; gap:1px; font-size:.69rem; text-align:left; color:var(--muted); }
+.criterion.pass { color:var(--forest); background:#e4ecdf; }
+.lab-equations button { font:400 1rem var(--font-display); border-color:transparent; }
+.lab-calculation { display:flex; align-items:center; gap:6px 15px; flex-wrap:wrap; padding-block:6px; font-size:.77rem; }
+.lab-calculation input { max-width:69px; }
+.reading-strip { display:flex; gap:5px; overflow:auto; }
+.reading-strip button { flex:none; font-size:.73rem; }
+.fit-tools { padding-top:8px; font-size:.77rem; }
+.fit-tools input { width:74px!important; }
+.standards { display:flex; gap:5px; overflow-x:auto; min-height:52px; }
+.standards button { flex:none; display:grid; justify-items:center; color:var(--forest); padding:3px; min-width:36px; }
+.standards svg { width:25px; height:31px; }
+.cal-controls form,.cal-controls details[open],.lab-instrument details[open] { display:grid; gap:6px; }
+.measurement-workspace summary { cursor:pointer; color:var(--forest); }
+.lab-notice { display:block; margin-top:4px; color:var(--muted); font-size:.75rem; }
+@media(max-width:880px) {
+  .lab-header {padding:45px 0 0;}
+  .measurement-layout,.calibration-layout {grid-template-columns:1fr;}
+  .lab-instrument,.cal-controls {border:0;padding:0;}
+  .measurement-layout .lab-signal {grid-row:1;}
+}
+@media(max-width:480px){.criteria-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(prefers-reduced-motion:reduce){.measurement-workspace *{animation:none!important;transition:none!important;}}

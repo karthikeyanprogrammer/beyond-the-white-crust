@@ -1,0 +1,5 @@
+node_modules/
+.tools/
+dist/
+dist-ssr/
+*.local

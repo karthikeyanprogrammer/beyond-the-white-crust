@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-ssr/
+.tools/
+.vercel/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+Thumbs.db
+*.zip
+beyond-white-crust-measurements*.json
