@@ -1,11 +1,18 @@
 # Beyond the White Crust
 
-Phase 1 is an offline workspace for investigating soil salinity and salt accumulation. It includes the overview, six scientific workspace placeholders, and the Live/Demo interface. Sensor acquisition and mathematical modelling are planned for later phases.
+The application has five workspaces: Overview, Measurement Laboratory, Spatial Modelling, Field Analysis and Field Management. The Vite portal is in web/.
 
-| Path | Purpose |
-| --- | --- |
-| `web/` | Vanilla Vite portal. The Phase 1 shell lives in `web/src/lab/`. |
-| `firmware/BeyondWhiteCrust/` | Arduino telemetry, configurable Modbus reader and optional simulated bench fixture. |
+## Deployment and data transfer
+
+Import the private repository into Vercel. Use web as the Root Directory, Vite as the framework, npm run build as the build command and dist as the output directory. Use the production domain for the exhibition. Its deployment protection settings must allow unauthenticated visitors.
+
+Use Settings → Export measurements to move browser-local samples and field surveys. On the target origin and browser, use Settings → Import measurements. Existing IDs are kept. Reload after import if an existing workspace is open.
+
+## Current portal firmware
+
+The current Measurement Laboratory accepts integer ADC counts (0–1023), one per line, at 9600 baud by default. Existing sketches that already emit that format can continue to be used. firmware/RawTdsPortal/RawTdsPortal.ino is a matching Uno sketch for an analog signal on A0. It writes the same stream to USB and to a SoftwareSerial link using Arduino D2 (RX) and D3 (TX). Verify the module's data-mode baud, wiring and logic-level requirements before flashing. The browser calculates its provisional TDS estimate from the received counts.
+
+On the presentation laptop, use desktop Chrome or Edge over HTTPS or localhost. Pair the HC-05 in the OS, or plug in USB. Close any serial monitor and choose the matching device in the portal's serial chooser. The older command/JSON firmware described below serves the previous portal.
 
 ## Run the web app locally
 
